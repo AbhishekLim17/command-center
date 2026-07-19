@@ -8,11 +8,10 @@ import ScrollProgress from "@/components/ScrollProgress";
 export const metadata: Metadata = {
   title: "Abhishek Limbachiya — Founder & AI Engineer",
   description:
-    "I build production-grade AI systems that solve real business problems. Founder of ThinkBridge — AI & IT consulting for SMBs, startups, and educational institutions.",
+    "I build production-grade AI systems that solve real business problems. Independent AI & IT consulting for SMBs, startups, and educational institutions.",
   keywords: [
     "AI Engineer",
     "Founder",
-    "ThinkBridge",
     "RAG",
     "LLM",
     "Next.js",
@@ -38,6 +37,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+export const viewport = {
+  themeColor: "#0a0c12",
 };
 
 export default function RootLayout({

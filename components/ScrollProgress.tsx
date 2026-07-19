@@ -15,7 +15,8 @@ export default function ScrollProgress() {
         left: 0,
         right: 0,
         height: "2px",
-        background: "var(--orange)",
+        background: "linear-gradient(90deg, var(--blue), var(--violet))",
+        boxShadow: "0 0 12px rgba(77,124,255,0.6)",
         transformOrigin: "0%",
         zIndex: 99999,
       }}

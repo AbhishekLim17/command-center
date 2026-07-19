@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -34,112 +34,117 @@ const ROW2 = [
   "Gemini", "Groq API", "OpenRouter", "Microsoft 365",
 ];
 
-function MarqueeItem({ label }: { label: string }) {
+const categories = [
+  { tag: "LANG", label: "Languages & Frameworks", items: ["Python", "JavaScript", "Node.js", "React", "Next.js", "FastAPI"] },
+  { tag: "AI", label: "AI / LLM", items: ["LLMs", "RAG", "Prompt Engineering", "Multi-LLM Fallback", "NLP", "OCR", "Gemini", "Groq", "OpenRouter"] },
+  { tag: "DATA", label: "Data & Backend", items: ["Firebase", "Firestore", "Supabase", "PostgreSQL"] },
+  { tag: "OPS", label: "Tools & Deployment", items: ["Vercel", "Git / GitHub", "GitHub Actions", "Vite", "Streamlit", "Microsoft 365"] },
+];
+
+function MarqueeItem({ label, i }: { label: string; i: number }) {
+  const color = i % 2 === 0 ? "var(--blue)" : "var(--violet)";
   return (
-    <div
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "20px",
-        padding: "0 24px",
-        flexShrink: 0,
-      }}
-    >
+    <div style={{ display: "inline-flex", alignItems: "center", gap: "20px", padding: "0 24px", flexShrink: 0 }}>
       <span className="mono" style={{ fontSize: "13px", color: "var(--gray-300)", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>
         {label}
       </span>
-      <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--orange)", opacity: 0.5, flexShrink: 0 }} />
+      <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: color, boxShadow: `0 0 8px ${color}`, opacity: 0.8, flexShrink: 0 }} />
     </div>
+  );
+}
+
+const edgeFade = {
+  maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+  WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+} as const;
+
+function CategoryCard({ cat, index }: { cat: typeof categories[0]; index: number }) {
+  const [hovered, setHovered] = useState(false);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="holo-panel"
+      style={{ padding: "26px", height: "100%" }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
+        <span className="mono neon-text" style={{ fontSize: "12px", letterSpacing: "0.14em" }}>{cat.tag}</span>
+        <span className="mono" style={{ fontSize: "10px", letterSpacing: "0.08em", color: "var(--dim)", textTransform: "uppercase" }}>
+          {cat.label}
+        </span>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+        {cat.items.map((it) => (
+          <span key={it} className="mono" style={{
+            fontSize: "11px", padding: "5px 11px", borderRadius: "3px",
+            border: `1px solid ${hovered ? "rgba(77,124,255,0.35)" : "var(--line)"}`,
+            color: hovered ? "var(--gray-200)" : "var(--gray-400)",
+            letterSpacing: "0.03em", transition: "border-color 0.3s, color 0.3s",
+          }}>
+            {it}
+          </span>
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
 export default function TechArsenal() {
   return (
-    <section
-      id="stack"
-      className="section"
-      style={{ background: "var(--black)", borderTop: "1px solid var(--line)", overflow: "hidden" }}
-    >
+    <section id="stack" className="section" style={{ borderTop: "1px solid var(--line)", overflow: "hidden" }}>
       <div className="container">
         <FadeIn>
-          <p className="mono" style={{ fontSize: "11px", letterSpacing: "0.18em", color: "var(--orange)", textTransform: "uppercase", marginBottom: "16px" }}>
-            05 — Systems
-          </p>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "80px", flexWrap: "wrap", gap: "16px" }}>
+          <p className="eyebrow" style={{ marginBottom: "16px" }}>04 — Systems</p>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "64px", flexWrap: "wrap", gap: "16px" }}>
             <h2 className="display" style={{ fontSize: "clamp(32px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
-              The real stack<span style={{ color: "var(--orange)" }}>.</span>
+              The real{" "}
+              <span className="neon-text">stack</span>
+              <span style={{ color: "var(--blue)" }}>.</span>
             </h2>
-            <p className="mono" style={{ fontSize: "12px", color: "var(--gray-500)", fontStyle: "italic", maxWidth: "240px", lineHeight: 1.6, textAlign: "right" }}>
-              No percentage bars.<br />No invented expertise.
+            <p style={{ fontSize: "14px", color: "var(--dim)", maxWidth: "260px", lineHeight: 1.6, textAlign: "right", fontWeight: 300 }}>
+              Every tool here is running in production somewhere — nothing aspirational.
             </p>
           </div>
         </FadeIn>
       </div>
 
-      {/* Marquee Row 1 — left */}
+      {/* Marquee Row 1 */}
       <FadeIn delay={0.1}>
-        <div
-          style={{
-            display: "flex",
-            overflow: "hidden",
-            padding: "20px 0",
-            borderTop: "1px solid var(--gray-800)",
-            borderBottom: "1px solid var(--gray-800)",
-            marginBottom: "2px",
-          }}
-        >
+        <div style={{ display: "flex", overflow: "hidden", padding: "20px 0", borderTop: "1px solid var(--line-soft)", borderBottom: "1px solid var(--line-soft)", marginBottom: "2px", ...edgeFade }}>
           <div className="marquee-track">
-            {ROW1.map((item, i) => (
-              <MarqueeItem key={`r1-${i}`} label={item} />
-            ))}
+            {ROW1.map((item, i) => <MarqueeItem key={`r1-${i}`} label={item} i={i} />)}
           </div>
         </div>
       </FadeIn>
 
-      {/* Marquee Row 2 — right */}
+      {/* Marquee Row 2 */}
       <FadeIn delay={0.15}>
-        <div
-          style={{
-            display: "flex",
-            overflow: "hidden",
-            padding: "20px 0",
-            borderBottom: "1px solid var(--gray-800)",
-          }}
-        >
+        <div style={{ display: "flex", overflow: "hidden", padding: "20px 0", borderBottom: "1px solid var(--line-soft)", ...edgeFade }}>
           <div className="marquee-track-reverse">
-            {ROW2.map((item, i) => (
-              <MarqueeItem key={`r2-${i}`} label={item} />
-            ))}
+            {ROW2.map((item, i) => <MarqueeItem key={`r2-${i}`} label={item} i={i + 1} />)}
           </div>
         </div>
       </FadeIn>
 
-      {/* Caption */}
+      {/* Category cards */}
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          viewport={{ once: true }}
-          style={{ paddingTop: "48px", display: "flex", gap: "40px", flexWrap: "wrap" }}
-        >
-          {[
-            { label: "Languages & Frameworks", count: "6" },
-            { label: "AI / LLM Tools", count: "9" },
-            { label: "Databases & Backend", count: "4" },
-            { label: "Tools & Deployment", count: "6" },
-          ].map((cat) => (
-            <div key={cat.label}>
-              <p className="display" style={{ fontSize: "32px", fontWeight: 700, color: "var(--white)", letterSpacing: "-0.04em" }}>
-                {cat.count}
-              </p>
-              <p className="mono" style={{ fontSize: "10px", color: "var(--gray-500)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: "4px" }}>
-                {cat.label}
-              </p>
-            </div>
+        <div className="stack-grid" style={{ paddingTop: "56px", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px" }}>
+          {categories.map((cat, i) => (
+            <CategoryCard key={cat.tag} cat={cat} index={i} />
           ))}
-        </motion.div>
+        </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) { .stack-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 560px) { .stack-grid { grid-template-columns: 1fr !important; } }
+      `}</style>
     </section>
   );
 }

@@ -46,9 +46,10 @@ export default function Nav() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(227,225,221,0.08)" : "1px solid transparent",
+          background: scrolled ? "rgba(10,12,18,0.82)" : "transparent",
+          backdropFilter: scrolled ? "blur(14px)" : "none",
+          borderBottom: scrolled ? "1px solid var(--line)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 8px 40px -24px rgba(77,124,255,0.6)" : "none",
           transition: "background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease",
         }}
       >
@@ -91,10 +92,16 @@ export default function Nav() {
                 textTransform: "uppercase",
                 color: "var(--gray-400)",
                 textDecoration: "none",
-                transition: "color 0.2s ease",
+                transition: "color 0.2s ease, text-shadow 0.2s ease",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--white)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--gray-400)")}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = "var(--blue)";
+                e.currentTarget.style.textShadow = "0 0 12px rgba(77,124,255,0.5)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = "var(--gray-400)";
+                e.currentTarget.style.textShadow = "none";
+              }}
             >
               {link.label}
             </a>
@@ -108,13 +115,20 @@ export default function Nav() {
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               color: "var(--black)",
-              background: "var(--orange)",
+              background: "var(--blue)",
               padding: "8px 16px",
               textDecoration: "none",
-              transition: "background 0.2s ease",
+              boxShadow: "0 0 20px -4px var(--blue-glow)",
+              transition: "background 0.2s ease, box-shadow 0.2s ease",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--orange-dim)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "var(--orange)")}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "var(--violet)";
+              e.currentTarget.style.boxShadow = "0 0 26px 0 var(--violet-glow)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "var(--blue)";
+              e.currentTarget.style.boxShadow = "0 0 20px -4px var(--blue-glow)";
+            }}
           >
             Hire
           </a>
