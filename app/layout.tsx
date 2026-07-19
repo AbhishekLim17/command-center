@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
+import Cursor from "@/components/Cursor";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "Abhishek Limbachiya — Founder & AI Engineer",
@@ -54,6 +56,8 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ScrollProgress />
+        <Cursor />
         <SmoothScroll>
           <Nav />
           {children}
