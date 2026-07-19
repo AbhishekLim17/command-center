@@ -45,7 +45,7 @@ export default function About() {
     <section
       id="about"
       className="section"
-      style={{ background: "var(--black)", borderTop: "1px solid var(--gray-800)" }}
+      style={{ background: "var(--black)", borderTop: "1px solid var(--line)" }}
     >
       <div className="container">
         {/* Section label */}
@@ -60,7 +60,7 @@ export default function About() {
               marginBottom: "64px",
             }}
           >
-            01 — About
+            01 — Operations
           </p>
         </FadeIn>
 
