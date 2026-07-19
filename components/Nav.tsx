@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Systems", href: "#systems" },
-  { label: "Principles", href: "#principles" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "Missions", href: "#systems" },
+  { label: "Systems", href: "#stack" },
+  { label: "Communication", href: "#contact" },
 ];
 
 export default function Nav() {
@@ -44,37 +42,38 @@ export default function Nav() {
           left: 0,
           right: 0,
           zIndex: 100,
-          padding: "20px 40px",
+          padding: "24px 40px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          background: scrolled ? "rgba(0,0,0,0.92)" : "transparent",
+          background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
           backdropFilter: scrolled ? "blur(12px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid transparent",
+          borderBottom: scrolled ? "1px solid rgba(227,225,221,0.08)" : "1px solid transparent",
           transition: "background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease",
         }}
       >
-        {/* Logo */}
+        {/* Logo/Wordmark */}
         <a
           href="#"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          className="mono"
           style={{
-            fontSize: "15px",
-            fontWeight: 600,
-            letterSpacing: "0.04em",
+            fontSize: "13px",
+            fontWeight: 500,
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: "var(--white)",
             textDecoration: "none",
           }}
         >
-          AL<span style={{ color: "var(--orange)" }}>.</span>
+          Abhishek Limbachiya<span style={{ color: "var(--orange)" }}>.</span>
         </a>
 
         {/* Desktop links */}
         <div
           style={{
             display: "flex",
-            gap: "40px",
+            gap: "32px",
             alignItems: "center",
           }}
           className="hidden-mobile"
@@ -84,38 +83,40 @@ export default function Nav() {
               key={link.label}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
+              className="mono"
               style={{
-                fontSize: "13px",
+                fontSize: "12px",
                 fontWeight: 400,
-                letterSpacing: "0.08em",
+                letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "var(--gray-300)",
+                color: "var(--gray-400)",
                 textDecoration: "none",
                 transition: "color 0.2s ease",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "var(--white)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--gray-300)")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--gray-400)")}
             >
               {link.label}
             </a>
           ))}
           <a
             href="mailto:abhishek.limbachiya.edu@gmail.com"
+            className="mono"
             style={{
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: 500,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               color: "var(--black)",
               background: "var(--orange)",
-              padding: "8px 18px",
+              padding: "8px 16px",
               textDecoration: "none",
               transition: "background 0.2s ease",
             }}
             onMouseEnter={(e) => (e.currentTarget.style.background = "var(--orange-dim)")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "var(--orange)")}
           >
-            Hire Me
+            Hire
           </a>
         </div>
 
@@ -187,12 +188,14 @@ export default function Nav() {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
+                className="mono"
                 style={{
-                  fontSize: "24px",
-                  fontWeight: 300,
+                  fontSize: "18px",
+                  fontWeight: 400,
                   color: "var(--white)",
                   textDecoration: "none",
-                  letterSpacing: "-0.02em",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
                 }}
               >
                 {link.label}

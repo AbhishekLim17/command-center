@@ -65,9 +65,10 @@ export default function Principles() {
               marginBottom: "16px",
             }}
           >
-            04 — Engineering Principles
+            04 — Principles
           </p>
           <h2
+            className="display"
             style={{
               fontSize: "clamp(32px, 4vw, 52px)",
               fontWeight: 700,

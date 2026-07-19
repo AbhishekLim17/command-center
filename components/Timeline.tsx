@@ -94,9 +94,10 @@ export default function Timeline() {
               marginBottom: "16px",
             }}
           >
-            06 — Timeline
+            06 — Operations
           </p>
           <h2
+            className="display"
             style={{
               fontSize: "clamp(32px, 4vw, 52px)",
               fontWeight: 700,

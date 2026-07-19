@@ -1,104 +1,69 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import * as THREE from "three";
+
+const LOG_TEMPLATES = [
+  "connecting to firestore...",
+  "connection established.",
+  "fetching active session tokens...",
+  "session handshake complete.",
+  "routing llm fallback query...",
+  "groq api responding in 118ms.",
+  "gemini system healthy.",
+  "initiating rag pipeline for haus of dada...",
+  "embedding context vector similarity > 0.89.",
+  "magnaflow: active tenant count = 12.",
+  "magnaflow: checking tenant database constraints...",
+  "onboarding new tenant 'thinkbridge-europe'...",
+  "assigning rbac rules: group admin -> active.",
+  "vercel edge function cache hit.",
+  "warming edge locations: bom, cdg, muc...",
+  "starting candidate parse job #4812...",
+  "ocr completed on candidate_resume.pdf.",
+  "nlp extractor output parsed successfully.",
+  "lead gen: crawling directory target...",
+  "auto-drafting outreach sequence via fallback routing...",
+  "all systems operational."
+];
 
 export default function Hero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: 0, y: 0 });
-  const animFrameRef = useRef<number>(0);
+  const [logs, setLogs] = useState<string[]>([]);
+  const logIndexRef = useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
+  // Background System Log Effect
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    // Start with a few initial lines
+    setLogs([
+      `[sys] system initialization sequence alpha v1.0.4`,
+      `[sys] systems online · ahmedabad, gujarat, india`,
+      `[sys] check connection status: ok`
+    ]);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x000000, 0);
+    const interval = setInterval(() => {
+      const nextTemplate = LOG_TEMPLATES[logIndexRef.current % LOG_TEMPLATES.length];
+      logIndexRef.current += 1;
+      
+      const timestamp = new Date().toISOString().slice(11, 19);
+      const logLine = `[${timestamp}] ${nextTemplate}`;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
+      setLogs((prev) => {
+        const updated = [...prev, logLine];
+        // Keep last 40 logs to prevent DOM overload
+        return updated.slice(-40);
+      });
+    }, 1800);
 
-    // Sparse reactive point grid
-    const COUNT = 80;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(COUNT * COUNT * 3);
-    const originalY = new Float32Array(COUNT * COUNT);
-
-    let idx = 0;
-    for (let i = 0; i < COUNT; i++) {
-      for (let j = 0; j < COUNT; j++) {
-        const x = (i / COUNT - 0.5) * 18;
-        const y = (j / COUNT - 0.5) * 18;
-        positions[idx * 3] = x;
-        positions[idx * 3 + 1] = y;
-        positions[idx * 3 + 2] = 0;
-        originalY[idx] = y;
-        idx++;
-      }
-    }
-
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
-    const material = new THREE.PointsMaterial({
-      color: 0x333333,
-      size: 0.04,
-      transparent: true,
-      opacity: 0.6,
-    });
-
-    const points = new THREE.Points(geometry, material);
-    scene.add(points);
-
-    // Mouse tracking
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouseRef.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-
-    let time = 0;
-    const animate = () => {
-      time += 0.008;
-      animFrameRef.current = requestAnimationFrame(animate);
-
-      const pos = geometry.attributes.position.array as Float32Array;
-      const mx = mouseRef.current.x * 5;
-      const my = mouseRef.current.y * 5;
-
-      for (let i = 0; i < COUNT * COUNT; i++) {
-        const x = pos[i * 3];
-        const y = originalY[i];
-        const dist = Math.sqrt((x - mx) ** 2 + (y - my) ** 2);
-        const wave = Math.sin(dist * 0.5 - time * 2) * 0.12;
-        const mouseEffect = Math.max(0, 1 - dist / 4) * 0.4;
-        pos[i * 3 + 2] = wave + mouseEffect;
-      }
-
-      geometry.attributes.position.needsUpdate = true;
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      cancelAnimationFrame(animFrameRef.current);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
-      renderer.dispose();
-      geometry.dispose();
-      material.dispose();
-    };
+    return () => clearInterval(interval);
   }, []);
+
+  // Auto-scroll logs to bottom
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
+  }, [logs]);
 
   return (
     <section
@@ -106,37 +71,50 @@ export default function Hero() {
       style={{
         position: "relative",
         height: "100vh",
-        minHeight: "700px",
+        minHeight: "750px",
         display: "flex",
         alignItems: "center",
         background: "var(--black)",
         overflow: "hidden",
       }}
     >
-      {/* Three.js canvas */}
-      <canvas
-        ref={canvasRef}
+      {/* Background System Logs */}
+      <div
+        ref={containerRef}
+        className="mono select-none pointer-events-none"
         style={{
           position: "absolute",
           inset: 0,
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
+          padding: "40px",
+          paddingTop: "120px",
+          fontSize: "12px",
+          lineHeight: "1.8",
+          color: "var(--orange)",
+          opacity: 0.04,
+          overflowY: "hidden",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          whiteSpace: "pre-wrap",
         }}
-      />
+      >
+        {logs.map((log, idx) => (
+          <div key={idx}>{log}</div>
+        ))}
+      </div>
 
-      {/* Content */}
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
-        {/* Status pill */}
+      {/* Main Content */}
+      <div className="container" style={{ position: "relative", zIndex: 2, width: "100%" }}>
+        {/* Eyebrow Line */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
           style={{
-            display: "inline-flex",
+            display: "flex",
             alignItems: "center",
-            gap: "8px",
-            marginBottom: "40px",
+            gap: "10px",
+            marginBottom: "32px",
           }}
         >
           <span
@@ -151,77 +129,69 @@ export default function Hero() {
           />
           <span
             className="mono"
-            style={{ fontSize: "12px", color: "var(--gray-400)", letterSpacing: "0.1em" }}
+            style={{
+              fontSize: "11px",
+              color: "var(--muted)",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+            }}
           >
-            Available for new projects
+            SYSTEMS ONLINE · AHMEDABAD, IN
           </span>
         </motion.div>
 
-        {/* Name */}
+        {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-          style={{
-            fontSize: "clamp(52px, 8vw, 120px)",
-            fontWeight: 800,
-            letterSpacing: "-0.04em",
-            lineHeight: 0.92,
-            color: "var(--white)",
-            marginBottom: "32px",
-          }}
-        >
-          Abhishek
-          <br />
-          <span style={{ color: "var(--gray-500)" }}>Limbachiya</span>
-          <span style={{ color: "var(--orange)" }}>.</span>
-        </motion.h1>
-
-        {/* Title + one-liner */}
-        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-          style={{ maxWidth: "600px" }}
+          transition={{ duration: 0.8, delay: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="display"
+          style={{
+            fontSize: "clamp(48px, 6.8vw, 92px)",
+            fontWeight: 800,
+            letterSpacing: "-0.03em",
+            lineHeight: 1.05,
+            color: "var(--white)",
+            marginBottom: "28px",
+            maxWidth: "920px",
+          }}
+        >
+          I build production AI systems.
+          <br />
+          Not <span style={{ color: "var(--orange)" }}>demos.</span>
+        </motion.h1>
+
+        {/* One-Line Mission Statement */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{ maxWidth: "480px", marginBottom: "48px" }}
         >
           <p
             style={{
-              fontSize: "16px",
-              fontWeight: 400,
-              color: "var(--gray-400)",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              marginBottom: "20px",
-            }}
-          >
-            Founder · AI Engineer
-          </p>
-          <p
-            style={{
-              fontSize: "clamp(18px, 2.2vw, 24px)",
+              fontSize: "clamp(16px, 1.8vw, 18px)",
               fontWeight: 300,
-              color: "var(--gray-200)",
-              lineHeight: 1.5,
+              color: "var(--muted)",
+              lineHeight: 1.6,
               letterSpacing: "-0.01em",
             }}
           >
-            I build production-grade AI systems
-            <br />
-            that solve real business problems.
+            Founder of ThinkBridge. Bridging high-performance architecture with real-world deployments for startups and enterprises.
           </p>
         </motion.div>
 
         {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.95 }}
+          transition={{ duration: 0.6, delay: 0.85 }}
           style={{
             display: "flex",
             gap: "16px",
-            marginTop: "52px",
             alignItems: "center",
             flexWrap: "wrap",
+            marginBottom: "80px"
           }}
         >
           <a
@@ -231,12 +201,13 @@ export default function Hero() {
               e.preventDefault();
               document.querySelector("#systems")?.scrollIntoView({ behavior: "smooth" });
             }}
+            className="mono"
             style={{
-              padding: "14px 32px",
+              padding: "14px 28px",
               background: "var(--orange)",
               color: "var(--black)",
-              fontSize: "13px",
-              fontWeight: 600,
+              fontSize: "12px",
+              fontWeight: 500,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               textDecoration: "none",
@@ -252,79 +223,95 @@ export default function Hero() {
               e.currentTarget.style.transform = "translateY(0)";
             }}
           >
-            View My Work
+            Missions
           </a>
           <a
             id="hero-contact-btn"
             href="mailto:abhishek.limbachiya.edu@gmail.com"
+            className="mono"
             style={{
-              padding: "13px 32px",
-              border: "1px solid var(--gray-600)",
-              color: "var(--gray-300)",
-              fontSize: "13px",
+              padding: "13px 28px",
+              border: "1px solid var(--gray-700)",
+              color: "var(--white)",
+              fontSize: "12px",
               fontWeight: 400,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               textDecoration: "none",
-              transition: "border-color 0.2s ease, color 0.2s ease",
+              transition: "border-color 0.2s ease, background 0.2s ease",
               display: "inline-block",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--white)";
-              e.currentTarget.style.color = "var(--white)";
+              e.currentTarget.style.borderColor = "var(--orange)";
+              e.currentTarget.style.background = "rgba(255, 66, 19, 0.05)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--gray-600)";
-              e.currentTarget.style.color = "var(--gray-300)";
+              e.currentTarget.style.borderColor = "var(--gray-700)";
+              e.currentTarget.style.background = "transparent";
             }}
           >
-            Get in Touch
+            Establish Contact
+          </a>
+        </motion.div>
+
+        {/* Footer Bar */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.1 }}
+          style={{
+            borderTop: "1px solid var(--gray-800)",
+            paddingTop: "24px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px",
+          }}
+        >
+          {/* Tech tags */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+            {["Next.js", "Firestore", "Supabase", "Groq", "Gemini", "Vercel"].map((tech) => (
+              <span
+                key={tech}
+                className="mono"
+                style={{
+                  fontSize: "11px",
+                  color: "var(--gray-500)",
+                  letterSpacing: "0.06em",
+                }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          {/* Scroll Cue */}
+          <a
+            href="#systems"
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelector("#systems")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="mono"
+            style={{
+              fontSize: "11px",
+              color: "var(--gray-400)",
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--orange)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--gray-400)")}
+          >
+            MISSIONS ↓
           </a>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        style={{
-          position: "absolute",
-          bottom: "40px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "8px",
-        }}
-      >
-        <span className="mono" style={{ fontSize: "10px", color: "var(--gray-600)", letterSpacing: "0.1em" }}>
-          SCROLL
-        </span>
-        <div
-          style={{
-            width: "1px",
-            height: "40px",
-            background: "var(--gray-700)",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <motion.div
-            animate={{ y: ["0%", "100%"] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: "50%",
-              background: "var(--orange)",
-            }}
-          />
-        </div>
-      </motion.div>
 
       <style>{`
         @keyframes pulse {

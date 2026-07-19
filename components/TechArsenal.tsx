@@ -73,7 +73,7 @@ export default function TechArsenal() {
               marginBottom: "16px",
             }}
           >
-            05 — Tech Arsenal
+            05 — Systems
           </p>
           <div
             style={{
@@ -86,6 +86,7 @@ export default function TechArsenal() {
             }}
           >
             <h2
+              className="display"
               style={{
                 fontSize: "clamp(32px, 4vw, 52px)",
                 fontWeight: 700,

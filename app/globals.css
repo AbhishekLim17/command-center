@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --orange: #FF5B00;
-  --orange-dim: #CC4900;
-  --black: #000000;
-  --white: #ffffff;
-  --gray-900: #0a0a0a;
+  --orange: #FF4213;
+  --orange-dim: #D6330A;
+  --black: #0A0A0A;
+  --white: #FAFAFA;
+  --muted: #7A7A7A;
+  --line: rgba(227, 225, 221, 0.15);
+  --gray-900: #0A0A0A;
   --gray-800: #141414;
-  --gray-700: #1e1e1e;
-  --gray-600: #2a2a2a;
-  --gray-500: #3d3d3d;
-  --gray-400: #6b6b6b;
-  --gray-300: #9a9a9a;
-  --gray-200: #c4c4c4;
-  --gray-100: #e8e8e8;
+  --gray-700: #202020;
+  --gray-600: #303030;
+  --gray-500: #4a4a4a;
+  --gray-400: #7A7A7A;
+  --gray-300: #ABABAB;
+  --gray-200: #D6D6D6;
+  --gray-100: #FAFAFA;
 }
 
 * {
@@ -33,6 +35,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+.display {
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 ::selection {

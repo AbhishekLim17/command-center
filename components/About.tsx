@@ -78,6 +78,7 @@ export default function About() {
           <div>
             <FadeIn delay={0.1}>
               <h2
+                className="display"
                 style={{
                   fontSize: "clamp(32px, 4vw, 52px)",
                   fontWeight: 700,

@@ -58,9 +58,10 @@ export default function InProgress() {
               marginBottom: "16px",
             }}
           >
-            03 — In Progress
+            03 — Active Builds
           </p>
           <h2
+            className="display"
             style={{
               fontSize: "clamp(28px, 3.5vw, 44px)",
               fontWeight: 700,
@@ -122,6 +123,7 @@ export default function InProgress() {
                 </div>
 
                 <h3
+                  className="display"
                   style={{
                     fontSize: "22px",
                     fontWeight: 600,

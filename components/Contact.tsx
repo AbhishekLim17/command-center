@@ -61,13 +61,14 @@ export default function Contact() {
               marginBottom: "16px",
             }}
           >
-            07 — Contact
+            07 — Communication
           </p>
         </FadeIn>
 
         {/* Big CTA */}
         <FadeIn delay={0.1}>
           <h2
+            className="display"
             style={{
               fontSize: "clamp(40px, 7vw, 100px)",
               fontWeight: 800,

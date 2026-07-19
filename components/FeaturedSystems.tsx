@@ -113,6 +113,7 @@ function CaseCard({ c, index }: { c: typeof cases[0]; index: number }) {
             {c.number} — {c.type}
           </p>
           <h3
+            className="display"
             style={{
               fontSize: "clamp(24px, 3vw, 36px)",
               fontWeight: 700,
@@ -246,9 +247,10 @@ export default function FeaturedSystems() {
                   marginBottom: "16px",
                 }}
               >
-                02 — Featured Systems
+                02 — Missions
               </p>
               <h2
+                className="display"
                 style={{
                   fontSize: "clamp(32px, 4vw, 52px)",
                   fontWeight: 700,
